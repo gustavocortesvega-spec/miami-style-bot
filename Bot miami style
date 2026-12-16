@@ -1,0 +1,24 @@
+from flask import Flask, request
+
+app = Flask(__name__)
+
+MENSAJE = (
+    "¡Hola! Bienvenido a Miami Style 👋\n\n"
+    "Te atenderemos a la brevedad.\n\n"
+    "📸 Envíanos la foto de la prenda e indícanos tu talla. "
+    "Te confirmamos disponibilidad y precio en unos minutos.\n\n"
+    "Por qué comprar con nosotros:\n"
+    "✅ Prendas 100% originales, traídas desde Estados Unidos\n"
+    "✅ Somos 100% confiables\n"
+    "✅ Envíos a todo Chile\n"
+    "✅ Entregas presenciales en metro\n\n"
+    "Síguenos en Instagram para ver las novedades: @miami-style.cl1"
+)
+
+@app.route("/")
+def inicio():
+    return "El bot de Miami Style está funcionando."
+
+@app.route("/mensaje", methods=["POST"])
+def mensaje():
+    return {"respuesta": MENSAJE}
